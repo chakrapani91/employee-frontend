@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Employee Tracking</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>OPMW Users</h2>
+  <a href="user-dashboard.html">Dashboard</a>
+  <a href="tracking.html">Tracking</a>
+  <a href="screen-recorder.html">Screen Recorder</a>
+  <a href="login.html">Logout</a>
+</div>
+
+<div class="main">
+  <h1>Employee Tracking</h1>
+
+  <button onclick="getLocation()">Get Location</button>
+
+  <p id="location"></p>
+
+</div>
+
+<script>
+function getLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function(position) {
+      document.getElementById("location").innerHTML =
+        "Latitude: " + position.coords.latitude +
+        "<br>Longitude: " + position.coords.longitude;
+    });
+  } else {
+    alert("Geolocation not supported");
+  }
+}
+</script>
+
+</body>
+</html>

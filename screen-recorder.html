@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Screen Recorder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>OPMW Admin</h2>
+  <a href="admin-dashboard.html">Dashboard</a>
+  <a href="documents.html">Documents</a>
+  <a href="holidays.html">Holiday List</a>
+  <a href="screen-recorder.html">Screen Recorder</a>
+  <a href="tasks.html">Daily Tasks</a>
+  <a href="login.html">Logout</a>
+</div>
+
+<div class="main">
+  <h1>Screen Recorder</h1>
+
+  <button onclick="startRecording()">Start Recording</button>
+
+</div>
+
+<script>
+async function startRecording() {
+  const stream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+  alert("Screen Recording Started");
+}
+</script>
+
+</body>
+</html>

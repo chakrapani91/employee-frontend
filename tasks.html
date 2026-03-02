@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Daily Tasks</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>OPMW Admin</h2>
+  <a href="admin-dashboard.html">Dashboard</a>
+  <a href="documents.html">Documents</a>
+  <a href="holidays.html">Holiday List</a>
+  <a href="screen-recorder.html">Screen Recorder</a>
+  <a href="tasks.html">Daily Tasks</a>
+  <a href="login.html">Logout</a>
+</div>
+
+<div class="main">
+  <h1>Daily Task Management</h1>
+
+  <input type="text" id="taskInput" placeholder="Enter Task">
+  <button onclick="addTask()">Add Task</button>
+
+  <ul id="taskList"></ul>
+
+</div>
+
+<script>
+function addTask() {
+  let task = document.getElementById("taskInput").value;
+  let li = document.createElement("li");
+  li.textContent = task;
+  document.getElementById("taskList").appendChild(li);
+}
+</script>
+
+</body>
+</html>
