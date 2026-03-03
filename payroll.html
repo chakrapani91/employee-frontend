@@ -2,12 +2,108 @@
 <html>
 <head>
     <title>Payroll</title>
-    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f4f6f9;
+        }
+
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #2c3e50;
+            position: fixed;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px 20px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background: #34495e;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        .section-title {
+            background: #e9f5ff;
+            font-weight: bold;
+        }
+
+        .deduction td {
+            color: red;
+        }
+
+        .net-row {
+            background: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100px;
+            padding: 5px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 8px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .btn-green {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-green:hover {
+            background: #1e7e34;
+        }
+
+    </style>
 </head>
 <body>
 
 <div class="sidebar">
     <h2>OPMW Portal</h2>
+    <a href="user-dashboard.html">Dashboard</a>
     <a href="payroll.html">Payroll</a>
 </div>
 
@@ -16,25 +112,87 @@
 
     <table>
         <tr>
-            <th>Earnings</th>
-            <th>Amount</th>
+            <th>Description</th>
+            <th>Amount (₹)</th>
         </tr>
+
+        <!-- Earnings -->
         <tr>
             <td>Basic</td>
-            <td>20000</td>
+            <td><input type="number" id="basic" value="20000"></td>
         </tr>
+
         <tr>
             <td>HRA</td>
-            <td>8000</td>
+            <td><input type="number" id="hra" value="8000"></td>
         </tr>
+
         <tr>
-            <td>PF</td>
-            <td>-2400</td>
+            <td>Special Allowance</td>
+            <td><input type="number" id="allowance" value="3000"></td>
         </tr>
+
+        <tr class="section-title">
+            <td colspan="2">Deductions</td>
+        </tr>
+
+        <tr class="deduction">
+            <td>PF</td>
+            <td><input type="number" id="pf" value="2400"></td>
+        </tr>
+
+        <tr class="deduction">
+            <td>TDS</td>
+            <td><input type="number" id="tds" value="1500"></td>
+        </tr>
+
+        <tr class="deduction">
+            <td>Professional Tax</td>
+            <td><input type="number" id="pt" value="200"></td>
+        </tr>
+
+        <tr class="deduction">
+            <td>ESI</td>
+            <td><input type="number" id="esi" value="500"></td>
+        </tr>
+
+        <tr class="deduction">
+            <td>Income Tax</td>
+            <td><input type="number" id="it" value="1000"></td>
+        </tr>
+
+        <tr class="net-row">
+            <td>Net Salary</td>
+            <td id="netSalary">25400</td>
+        </tr>
+
     </table>
 
-    <button>Download Payslip</button>
+    <button class="btn btn-green" onclick="calculateSalary()">Recalculate</button>
+
 </div>
+
+<script>
+function calculateSalary() {
+
+    let basic = parseFloat(document.getElementById("basic").value) || 0;
+    let hra = parseFloat(document.getElementById("hra").value) || 0;
+    let allowance = parseFloat(document.getElementById("allowance").value) || 0;
+
+    let pf = parseFloat(document.getElementById("pf").value) || 0;
+    let tds = parseFloat(document.getElementById("tds").value) || 0;
+    let pt = parseFloat(document.getElementById("pt").value) || 0;
+    let esi = parseFloat(document.getElementById("esi").value) || 0;
+    let it = parseFloat(document.getElementById("it").value) || 0;
+
+    let totalEarnings = basic + hra + allowance;
+    let totalDeductions = pf + tds + pt + esi + it;
+
+    let net = totalEarnings - totalDeductions;
+
+    document.getElementById("netSalary").innerText = net;
+}
+</script>
 
 </body>
 </html>

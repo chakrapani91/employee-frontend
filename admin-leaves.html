@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Leave Management</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    display:flex;
+    background:#f4f6f9;
+}
+
+.sidebar{
+    width:220px;
+    background:#2c3e50;
+    color:white;
+    height:100vh;
+    padding:20px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    margin:12px 0;
+}
+
+.main{
+    flex:1;
+    padding:30px;
+}
+
+form{
+    background:white;
+    padding:20px;
+    width:60%;
+    border-radius:8px;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:8px;
+    margin-bottom:10px;
+}
+
+.apply-btn{
+    background:#3498db;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    cursor:pointer;
+}
+
+table{
+    margin-top:30px;
+    width:90%;
+    border-collapse:collapse;
+    background:white;
+}
+
+th,td{
+    padding:10px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+.accept{
+    background:#2ecc71;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    cursor:pointer;
+}
+
+.reject{
+    background:#e74c3c;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    cursor:pointer;
+}
+
+.pending{color:orange;font-weight:bold;}
+.approved{color:green;font-weight:bold;}
+.rejected{color:red;font-weight:bold;}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>OPMW Portal</h2>
+<a href="admin-dashboard.html">Dashboard</a>
+<a href="admin-leaves.html">Leaves</a>
+<a href="index.html">Logout</a>
+</div>
+
+<div class="main">
+
+<h1>Apply Leave</h1>
+
+<form method="POST" id="leaveForm">
+
+  <select name="leave_type">
+    <option value="CL">CL</option>
+    <option value="SL">SL</option>
+    <option value="PL">PL</option>
+  </select>
+
+  <input type="date" name="from_date">
+
+  <input type="date" name="to_date">
+
+  <textarea name="reason" placeholder="Reason"></textarea>
+
+  <button type="submit">Apply</button>
+
+</form>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>From</th>
+<th>To</th>
+<th>Reason</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="leaveTable">
+</tbody>
+</table>
+
+</div>
+
+<script>
+
+function applyLeave(event){
+event.preventDefault();
+
+var type=document.getElementById("leaveType").value;
+var from=document.getElementById("fromDate").value;
+var to=document.getElementById("toDate").value;
+var reason=document.getElementById("reason").value;
+
+if(from=="" || to=="" || reason==""){
+alert("Fill all fields");
+return;
+}
+
+var row=document.createElement("tr");
+
+row.innerHTML=
+"<td>"+type+"</td>"+
+"<td>"+from+"</td>"+
+"<td>"+to+"</td>"+
+"<td>"+reason+"</td>"+
+"<td class='pending'>Pending</td>"+
+"<td>"+
+"<button class='accept' onclick='approve(this)'>Accept</button> "+
+"<button class='reject' onclick='reject(this)'>Reject</button>"+
+"</td>";
+
+document.getElementById("leaveTable").appendChild(row);
+
+document.querySelector("form").reset();
+}
+
+function approve(btn){
+var row=btn.parentElement.parentElement;
+row.cells[4].innerHTML="Approved";
+row.cells[4].className="approved";
+btn.parentElement.innerHTML="-";
+}
+
+function reject(btn){
+var row=btn.parentElement.parentElement;
+row.cells[4].innerHTML="Rejected";
+row.cells[4].className="rejected";
+btn.parentElement.innerHTML="-";
+}
+
+</script>
+
+</body>
+</html>

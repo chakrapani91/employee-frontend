@@ -1,50 +1,130 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Admin Dashboard</title>
-  <link rel="stylesheet" href="style.css">
+    <title>OPMW Admin Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            background: #f4f6f9;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            background: #2c3e50;
+            color: white;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin: 12px 0;
+        }
+
+        .sidebar a:hover {
+            color: #1abc9c;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        /* Cards */
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 220px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            margin: 0;
+            color: #2c3e50;
+        }
+
+        .card p {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .card.blue { border-left: 5px solid #3498db; }
+        .card.green { border-left: 5px solid #2ecc71; }
+        .card.orange { border-left: 5px solid #f39c12; }
+        .card.red { border-left: 5px solid #e74c3c; }
+    </style>
 </head>
+
 <body>
 
+<!-- Sidebar -->
 <div class="sidebar">
-  <h2>OPMW Admin</h2>
-  <a href="admin-dashboard.html">Dashboard</a>
-  <a href="employees.html">Employees</a>
-  <a href="attendance.html">Attendance</a>
-  <a href="leaves.html">Leaves</a>
-  <a href="payroll.html">Payroll</a>
-  <a href="reports.html">Reports</a>
-  <a href="login.html">Logout</a>
-  <a href="documents.html">Documents</a>
+    <h2>OPMW Admin</h2>
+
+    <a href="admin-dashboard.html">Dashboard</a>
+<a href="employees.html">Employees</a>
+<a href="attendance.html">Attendance</a>
+<a href="admin-leaves.html">Leaves</a>
+<a href="payroll.html">Payroll</a>
+<a href="reports.html">Reports</a>
+<a href="documents.html">Documents</a>
 <a href="holidays.html">Holiday List</a>
 <a href="screen-recorder.html">Screen Recorder</a>
 <a href="tasks.html">Daily Tasks</a>
+<a href="index.html">Logout</a>
 </div>
 
+<!-- Main Content -->
 <div class="main">
-  <h1>Admin Dashboard</h1>
+    <h1>Admin Dashboard</h1>
 
-  <div class="cards">
-    <div class="card">
-      <h3>Total Employees</h3>
-      <p>300</p>
+    <!-- Employee Overview -->
+    <div class="cards">
+        <div class="card blue">
+            <h3>Total Employees</h3>
+            <p>10</p>
+        </div>
+
+        <div class="card green">
+            <h3>Present Today</h3>
+            <p>8</p>
+        </div>
+
+        <div class="card orange">
+            <h3>On Leave</h3>
+            <p>1</p>
+        </div>
+
+        <div class="card red">
+            <h3>Absent</h3>
+            <p>1</p>
+        </div>
     </div>
 
-    <div class="card">
-      <h3>Present Today</h3>
-      <p>250</p>
-    </div>
+    
 
-    <div class="card">
-      <h3>Pending Leaves</h3>
-      <p>5</p>
-    </div>
-
-    <div class="card">
-      <h3>Payroll Status</h3>
-      <p>Processing</p>
-    </div>
-  </div>
 </div>
 
 </body>

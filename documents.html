@@ -1,26 +1,191 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Documents Upload</title>
-<link rel="stylesheet" href="style.css">
+    <title>Documents & PF Details</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            background: #f4f6f9;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 230px;
+            background: #2c3e50;
+            color: white;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin: 12px 0;
+        }
+
+        .sidebar a:hover {
+            color: #1abc9c;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        form {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 80%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            background: #3498db;
+            color: white;
+            padding: 8px;
+            margin-top: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 18px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #219150;
+        }
+    </style>
 </head>
+
 <body>
 
+<!-- Sidebar -->
 <div class="sidebar">
-  <h2>OPMW Admin</h2>
-  <a href="admin-dashboard.html">Dashboard</a>
-  <a href="documents.html">Documents</a>
-  <a href="holidays.html">Holiday List</a>
-  <a href="screen-recorder.html">Screen Recorder</a>
-  <a href="tasks.html">Daily Tasks</a>
-  <a href="login.html">Logout</a>
+    <h2>OPMW Admin</h2>
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="employees.html">Employees</a>
+    <a href="attendance.html">Attendance</a>
+    <a href="leaves.html">Leaves</a>
+    <a href="payroll.html">Payroll</a>
+    <a href="reports.html">Reports</a>
+    <a href="documents.html">Documents</a>
+    <a href="holidays.html">Holiday List</a>
+    <a href="screen-recorder.html">Screen Recorder</a>
+    <a href="tasks.html">Daily Tasks</a>
+    <a href="index.html">Logout</a>
 </div>
 
+<!-- Main Content -->
 <div class="main">
-  <h1>Upload Documents</h1>
+    <h1>Employee Documents & PF Account Details</h1>
 
-  <input type="file">
-  <button>Upload</button>
+    <form>
+
+        <!-- PF Account Details -->
+        <h2>PF Account Details</h2>
+
+        <div class="form-group">
+            <label>UAN Number</label>
+            <input type="text" placeholder="Enter UAN Number">
+        </div>
+
+        <div class="form-group">
+            <label>PF Account Number</label>
+            <input type="text" placeholder="Enter PF Account Number">
+        </div>
+
+        <div class="form-group">
+            <label>ESIC Number</label>
+            <input type="text" placeholder="Enter ESIC Number">
+        </div>
+
+        <div class="form-group">
+            <label>PF Joining Date</label>
+            <input type="date">
+        </div>
+
+        <div class="form-group">
+            <label>Nominee Name</label>
+            <input type="text" placeholder="Enter Nominee Name">
+        </div>
+
+        <!-- Upload Documents -->
+        <h2>Upload Documents</h2>
+
+        <div class="form-group">
+            <label>Qualification Certificate</label>
+            <input type="file">
+        </div>
+
+        <div class="form-group">
+            <label>Previous Experience Letter</label>
+            <input type="file">
+        </div>
+
+        <div class="form-group">
+            <label>Relieving Letter</label>
+            <input type="file">
+        </div>
+
+        <div class="form-group">
+            <label>Offer Letter</label>
+            <input type="file">
+        </div>
+
+        <div class="form-group">
+            <label>Payslips (Multiple)</label>
+            <input type="file" multiple>
+        </div>
+
+        <div class="form-group">
+            <label>Bank Statement</label>
+            <input type="file">
+        </div>
+
+        <div class="form-group">
+            <label>Aadhar Card</label>
+            <input type="file">
+        </div>
+
+        <div class="form-group">
+            <label>PAN Card</label>
+            <input type="file">
+        </div>
+
+        <button type="submit">Save All Details</button>
+
+    </form>
 
 </div>
 

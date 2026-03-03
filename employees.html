@@ -1,32 +1,182 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Employees</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Add Employee</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4f6f9;
+        }
+
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #2c3e50;
+            color: white;
+            position: fixed;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px 20px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background: #34495e;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 20px;
+        }
+
+        h2 {
+            background: #007bff;
+            color: white;
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
 </head>
 <body>
 
 <div class="sidebar">
-    <h2>OPMW Portal</h2>
-    <a href="index.html">Dashboard</a>
-    <a href="employees.html">Employees</a>
+    <h2>Portal</h2>
+    <a href="#">Dashboard</a>
+    <a href="#">Employees</a>
 </div>
 
 <div class="main">
+
     <h1>Add Employee</h1>
 
-    <form>
-        <input type="text" placeholder="Employee ID">
-        <input type="text" placeholder="Full Name">
-        <input type="text" placeholder="Designation">
-        <input type="text" placeholder="Department">
-        <input type="date">
-        <input type="text" placeholder="Mobile">
-        <input type="email" placeholder="Email">
-        <input type="text" placeholder="Aadhar">
-        <input type="text" placeholder="PAN">
-        <button type="submit">Save Employee</button>
-    </form>
+    <!-- Bulk Upload -->
+    <div class="card">
+        <h2>Bulk Employee Upload</h2>
+        <input type="file" accept=".csv">
+        <br><br>
+        <button>Upload CSV</button>
+    </div>
+
+    <!-- Personal Information -->
+    <div class="card">
+        <h2>Personal Information</h2>
+
+        <div class="form-group">
+            <input type="text" placeholder="First Name">
+        </div>
+
+        <div class="form-group">
+            <input type="text" placeholder="Last Name">
+        </div>
+
+        <div class="form-group">
+            <input type="text" placeholder="Mobile">
+        </div>
+
+        <div class="form-group">
+            <input type="email" placeholder="Email">
+        </div>
+
+        <div class="form-group">
+            <input type="text" placeholder="Temporary Address">
+        </div>
+         <div class="form-group">
+             <input type="text" placeholder="Permanent  Address">
+        </div>
+         <div class="form-group">
+             <input type="text" placeholder="Emergency Contact">
+        </div>
+    </div>
+
+    <!-- Work Information -->
+    <div class="card">
+        <h2>Work Information</h2>
+
+        <div class="form-group">
+            <input type="text" name="employee-id" placeholder="Employee ID">
+        </div>
+
+        <div class="form-group">
+            <input type="text" name="department" placeholder="Department">
+        </div>
+
+        <div class="form-group">
+            <input type="text" name="designation" placeholder="Designation">
+        </div>
+        <div class="form-group">
+            <input type="text" name="joining-date" placeholder="Joining Date">
+        </div>
+        <div class="form-group">
+            <input type="number" name="salary" placeholder="Salary">
+        </div>
+        <div class="form-group">
+            <input type="text" name="work-location" placeholder="Work Location">
+        </div>
+
+        
+    </div>
+
+    <!-- Banking Details -->
+    <div class="card">
+        <h2>Banking Details</h2>
+
+        <div class="form-group">
+  <input type="text" name="bank_name" placeholder="Bank Name">
+</div>
+
+<div class="form-group">
+  <input type="text" name="account_number" placeholder="Account Number" pattern="[0-9] {9,18}" inputmode="numeric">
+</div>
+
+<div class="form-group">
+  <input type="text" name="ifsc_code" placeholder="IFSC Code" style="text-transform: uppercase;">
+</div>
+
+<div class="form-group">
+  <input type="text" name="branch_details" placeholder="Branch Details">
+</div>
+
+<button type="submit">Save Employee</button>
+
 </div>
 
 </body>

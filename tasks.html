@@ -1,37 +1,149 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Daily Tasks</title>
-<link rel="stylesheet" href="style.css">
+    <title>Daily Tasks</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            background: #f4f6f9;
+        }
+
+        .sidebar {
+            width: 230px;
+            background: #2c3e50;
+            color: white;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin: 12px 0;
+        }
+
+        .sidebar a:hover {
+            color: #1abc9c;
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        input, textarea {
+            padding: 8px;
+            margin-bottom: 10px;
+            width: 60%;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        .box {
+            background: white;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            margin-top: 5px;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+    </style>
 </head>
+
 <body>
 
 <div class="sidebar">
-  <h2>OPMW Admin</h2>
-  <a href="admin-dashboard.html">Dashboard</a>
-  <a href="documents.html">Documents</a>
-  <a href="holidays.html">Holiday List</a>
-  <a href="screen-recorder.html">Screen Recorder</a>
-  <a href="tasks.html">Daily Tasks</a>
-  <a href="login.html">Logout</a>
+    <h2>OPMW Admin</h2>
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="tasks.html">Daily Tasks</a>
+    <a href="documents.html">Documents</a>
+    <a href="index.html">Logout</a>
 </div>
 
 <div class="main">
-  <h1>Daily Task Management</h1>
+    <h1>Daily Task Management</h1>
 
-  <input type="text" id="taskInput" placeholder="Enter Task">
-  <button onclick="addTask()">Add Task</button>
+    <!-- Add Task -->
+    <h3>Add Task</h3>
+    <input type="text" id="taskInput" placeholder="Enter Task">
+    <button onclick="addTask()">Add Task</button>
 
-  <ul id="taskList"></ul>
+    <div id="taskList"></div>
+
+    <!-- Team Announcement -->
+    <h2 style="margin-top:40px;">HR/Team Announcement</h2>
+
+    <input type="text" id="title" placeholder="Announcement Title"><br>
+    <textarea id="message" rows="4" placeholder="Enter Announcement Message"></textarea><br>
+    <button onclick="addAnnouncement()">Post Announcement</button>
+
+    <div id="announcementList"></div>
 
 </div>
 
 <script>
 function addTask() {
-  let task = document.getElementById("taskInput").value;
-  let li = document.createElement("li");
-  li.textContent = task;
-  document.getElementById("taskList").appendChild(li);
+    var task = document.getElementById("taskInput").value;
+
+    if (task === "") {
+        alert("Enter task first");
+        return;
+    }
+
+    var box = document.createElement("div");
+    box.className = "box";
+    box.innerHTML = task +
+        "<br><button class='delete-btn' onclick='this.parentElement.remove()'>Delete</button>";
+
+    document.getElementById("taskList").appendChild(box);
+    document.getElementById("taskInput").value = "";
+}
+
+function addAnnouncement() {
+    var title = document.getElementById("title").value;
+    var message = document.getElementById("message").value;
+
+    if (title === "" || message === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    var date = new Date().toLocaleString();
+
+    var container = document.createElement("div");
+    container.className = "box";
+
+    container.innerHTML =
+        "<h3>" + title + "</h3>" +
+        "<p>" + message + "</p>" +
+        "<small>" + date + "</small>" +
+        "<br><button class='delete-btn' onclick='this.parentElement.remove()'>Delete</button>";
+
+    document.getElementById("announcementList").prepend(container);
+
+    document.getElementById("title").value = "";
+    document.getElementById("message").value = "";
 }
 </script>
 

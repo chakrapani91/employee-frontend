@@ -1,24 +1,156 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>My Profile</title>
-<link rel="stylesheet" href="style.css">
+    <title>My Profile</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f4f6f9;
+        }
+
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #2c3e50;
+            position: fixed;
+            color: white;
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar a {
+            padding: 10px 20px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background: #34495e;
+        }
+
+        .logout {
+            margin-top: auto;
+            background: #c0392b;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 800px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-header img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-right: 20px;
+        }
+
+        .info-section {
+            margin-bottom: 20px;
+        }
+
+        .info-section h3 {
+            background: #007bff;
+            color: white;
+            padding: 6px;
+            border-radius: 4px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .info-grid div {
+            background: #f9f9f9;
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+    </style>
 </head>
 <body>
 
 <div class="sidebar">
-  <h2>OPMW Portal</h2>
-  <a href="user-dashboard.html">Dashboard</a>
-  <a href="profile.html">My Profile</a>
-  <a href="attendance.html">My Attendance</a>
-  <a href="leaves.html">Apply Leaves</a>
-  <a href="payroll.html">My Payroll</a>
-  <a href="login.html">Logout</a>
+    <h2>OPMW Users</h2>
+    <a href="user-dashboard.html">Dashboard</a>
+    <a href="profile.html">My Profile</a>
+    <a href="#">My Attendance</a>
+    <a href="#">Apply Leaves</a>
+    <a href="#">My Payroll</a>
+    <a href="#">Tracking</a>
+    <a href="#">Screen Recorder</a>
+    <a href="#" class="logout">Logout</a>
 </div>
 
 <div class="main">
-  <h1>My Profile Page</h1>
-  <p>This is profile page.</p>
+    <h1>My Profile</h1>
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+            <img src="https://via.placeholder.com/120" alt="Profile Photo">
+            <div>
+                <h2>Chakrapani</h2>
+                <p>Employee ID: EMP001</p>
+                <p>Department: IT</p>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>Personal Information</h3>
+            <div class="info-grid">
+                <div><strong>Email:</strong> panichakri381@gmail.com</div>
+                <div><strong>Mobile:</strong> 9121281627</div>
+                <div><strong>Date of Birth:</strong> 08-06-1991</div>
+                <div><strong>Address:</strong> Kurnool</div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>Work Information</h3>
+            <div class="info-grid">
+                <div><strong>Designation:</strong> Software Developer</div>
+                <div><strong>Joining Date:</strong> 17-12-2025</div>
+                <div><strong>Shift:</strong> Day Shift</div>
+                <div><strong>Status:</strong> Active</div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>Banking Details</h3>
+            <div class="info-grid">
+                <div><strong>Bank Name:</strong> SBI</div>
+                <div><strong>Account No:</strong> 1234567890</div>
+                <div><strong>IFSC:</strong> SBIN0001234</div>
+                <div><strong>Branch:</strong> Kurnool</div>
+            </div>
+        </div>
+
+    </div>
 </div>
 
 </body>
